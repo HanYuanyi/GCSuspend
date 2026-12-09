@@ -53,7 +53,7 @@ Four different layouts, one signature. The counter is written directly with `Mar
 | Only in H scene | `true` | Suspend only in H scenes. CharaStudio always suspends regardless of this setting. |
 | Heap limit (GB) | `16` | Trigger one collection when the managed heap exceeds this size. Higher means fewer collections but longer freezes. |
 | Check interval (s) | `3` | Seconds between heap checks. Also used for the system memory check below. |
-| System memory trigger (%) | `75` | Trim our working set once system memory reaches this percentage. `0` turns it off. See below. |
+| System memory trigger (%) | `85` | Trim our working set once system memory reaches this percentage. `0` turns it off. See below. |
 | Process memory floor (MB) | `6144` | Skip the trim when our own process memory is below this. Stops the plugin from working when the pressure comes from other programs. |
 | Min seconds between trims | `10` | Cooldown between two working set trims. |
 | Show panel (F8) | `false` | On-screen memory monitor. |
