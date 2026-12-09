@@ -10,10 +10,6 @@ Press F8 to open the monitoring panel and see what actually happens when the ori
 
 KKS does not have this problem.
 
-## The problem
-
-Unity 5.6 uses Mono with the Boehm collector — non-generational and fully stop-the-world. In CharaStudio and H scenes the managed heap grows steadily, so every few seconds the game freezes for a complete collection. There is no incremental GC in this Unity version, and no way to tune it through the public API.
-
 ## What this plugin does
 
 It locates the GC suspend counter inside `mono.dll` and keeps it above zero, which makes the collector skip its automatic runs. A watchdog checks the managed heap every few seconds and briefly re-enables collection only when the heap exceeds a configurable limit, then suspends it again.
