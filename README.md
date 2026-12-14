@@ -10,14 +10,6 @@ Press F8 to open the monitoring panel and see what actually happens when the ori
 
 KKS does not have this problem.
 
-## What this plugin does
-
-It locates the GC suspend counter inside `mono.dll` and keeps it above zero, which makes the collector skip its automatic runs. A watchdog checks the managed heap every few seconds and briefly re-enables collection only when the heap exceeds a configurable limit, then suspends it again.
-
-Separately, and with no effect on the suspended state, it also keeps **process memory** in check: once system memory passes a threshold it trims our working set on a background thread, so the rest of the machine keeps running smoothly. See "Keeping process memory in check" below.
-
-The H-scene detection in the plugin is intended for Koikatsu's FreeH. It enables GC suspension when entering FreeH is detected and automatically disables it upon exit. Pressing F8 opens the memory monitoring panel.
-
 ## How the counter is located
 
 **No hardcoded offsets.** The plugin scans the `.text` section for a byte signature:
