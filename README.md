@@ -10,6 +10,8 @@ Press F8 to open the monitoring panel and see what actually happens when the ori
 
 KKS does not have this problem.
 
+The plugin now includes a background cleanup solution. It also adds a feature that starts GC cleanup immediately before switching to the background (the game is smoother overall and is even less likely to encounter GC cleanup stutters). In background mode, GC and process memory are then cleaned according to a 5 GB threshold (F1 sets the threshold size), and the original size is restored when switching back to the foreground.
+
 ## How the counter is located
 
 **No hardcoded offsets.** The plugin scans the `.text` section for a byte signature:
