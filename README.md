@@ -68,18 +68,6 @@ Because the pages stay in RAM as standby, this is not "freeing memory" — it is
 
 Everything in this README was tested with both RUO options enabled, and it made no difference: RUO's `Disable Resource Unload` keeps native assets from being unloaded, but the working set trim above still hands those pages back to the system, so the machine does not run out of free memory and nothing else starts loading slowly.
 
-## Diagnostics
-
-Enable `Show panel (F8)` to see the resolved counter address, the managed heap size and the process memory in the top-left corner. The panel also shows system memory (`78% 25/32G`) and the last working set trim (trigger percentage, before → after, elapsed time), which is the quickest way to see whether the trim actually did anything.
-
-The counter address is also logged on startup, which is the quickest way to confirm the signature matched:
-
-```
-[Info   : GC Suspend] [GCSuspend] GC counter located at mono+0x266BF4
-```
-
-If the signature does not match, a warning is logged instead and the plugin falls back to `monoPatcher.dll`.
-
 ## Compatibility
 
 - Koikatsu, Koikatsu Party, CharaStudio, KoikatuVR
